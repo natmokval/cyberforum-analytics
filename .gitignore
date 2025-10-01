@@ -1,0 +1,21 @@
+# pyenv
+.python-version
+
+# OS generated files #
+######################
+.directory
+.gdb_history
+.DS_Store
+
+# Byte-compiled 
+__pycache__/
+
+# Environments
+.env
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/

@@ -1,0 +1,37 @@
+name: Run Scraper Twice Daily
+
+on:
+  schedule:
+    - cron: "30 17 * * *"  # 19:30 CEST
+  workflow_dispatch:
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run collect_data
+        run: python collect_data.py
+
+      - name: Show git status
+        run: git status
+  
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@users.noreply.github.com"
+          git add cyberforum.db
+          git commit -m "Update database on $(date)"
+          git push
