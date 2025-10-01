@@ -3,7 +3,7 @@
 ## What is it?
 The project Cyberforum is a Python package that scrapes the public **CyberForum** members website and stores company information in a local SQLite database. It lets you track changes about companies like: company name, sector, number of permanent employees, year of foundation over time.
 
-**Repository:** https://github.com/natmokval/Cyberforum_Mitgliedern  
+**Repository:** https://github.com/natmokval/cyberforum-analytics  
 **Target page:** https://www.cyberforum.de/mitglieder  
 
 ## What it does
